@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Anagra fia 2</title>
+</head>
+<body>
+
+<h2>Tabella</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Nomi</th>
+        <th>Cognome</th>
+        <th>Età</th>
+        <th>Sesso</th>
+        <th>Indirizzo</th>
+        <th>Città</th>
+        <th>Provincia</th>
+        <th>Sport</th>
+        <th>Commenti</th>
+    </tr>
+    </thead>
+    <tbody id="tabellaDati">
+    
+    </tbody>
+</table>
+
+<br>
+
+<a href="anagrafica2.html">
+    <button>Aggiungi un altro utente</button>
+</a>
+
+<button onclick="clearTable()">Clear</button>
+
+<script>
+    let dati = JSON.parse(localStorage.getItem("tabella")) || [];
+
+    let tabella = document.getElementById("tabellaDati");
+
+    for (let i = 0; i < dati.length; i++) {
+
+        let riga = tabella.insertRow();
+
+        for (let j = 0; j < dati[i].length; j++) {
+            let cella = riga.insertCell();
+            cella.textContent = dati[i][j];
+        }
+    }
+
+    function clearTable() {
+        localStorage.removeItem("tabella");
+
+        let tabella = document.getElementById("tabellaDati");
+
+        tabella.innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
